@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteSync · Mokham Design and Build</title>
+<meta name="description" content="SiteSync simulation for Mokham Design and Build">
+<!-- Fully self-contained. No internet required. Works from local folder. -->
+<style>
+  /* Self-contained font stack — works fully offline */
+  @font-face {
+    font-family: 'Geist';
+    src: local('Segoe UI'), local('Helvetica Neue'), local('Arial');
+  }
+  @font-face {
+    font-family: 'Instrument Serif';
+    src: local('Georgia'), local('Times New Roman');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: local('Consolas'), local('Courier New'), local('monospace');
+  }
+</style>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #141414;
+    --bg-card: #1a1a1a;
+    --bg-elevated: #222;
+    --border: #2a2a2a;
+    --border-light: #333;
+    --text-primary: #f5f5f0;
+    --text-secondary: #999;
+    --text-tertiary: #666;
+    --accent: #d4ff00;
+    --accent-dim: #9bc200;
+    --whatsapp: #00a884;
+    --whatsapp-bg: #0b141a;
+    --whatsapp-bubble-bot: #1f2c33;
+    --whatsapp-bubble-user: #005c4b;
+    --whatsapp-input: #1f2c33;
+    --whatsapp-header: #202c33;
+    --green: #4ade80;
+    --red: #ef4444;
+    --orange: #f97316;
+    --blue: #3b82f6;
+    --warning-bg: #2a1f10;
+    --success-bg: #0d2818;
+    --error-bg: #2a1010;
+  }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at top right, rgba(212, 255, 0, 0.04), transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(0, 168, 132, 0.03), transparent 50%);
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #000;
+    font-size: 18px;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .demo-badge {
+    background: var(--accent);
+    color: #000;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: Consolas, 'Courier New', monospace;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: #000;
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 60px 32px 30px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(212, 255, 0, 0.08);
+    border: 1px solid rgba(212, 255, 0, 0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  /* SCENARIO CONTROLS */
+  .scenarios {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    padding: 0 32px;
+  }
+
+  .scenarios-label {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .scenario-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .scenario-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 14px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .scenario-btn:hover {
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+    transform: translateY(-1px);
+  }
+
+  .scenario-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .scenario-btn-num {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.08);
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+
+  .scenario-btn.active .scenario-btn-num {
+    background: rgba(0,0,0,0.15);
+  }
+
+  /* MAIN STAGE */
+  .stage {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px 60px;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 32px;
+  }
+
+  /* PHONE */
+  .phone-wrapper {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+  }
+
+  .phone-label {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phone-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--whatsapp);
+    border-radius: 50%;
+  }
+
+  .phone {
+    background: #000;
+    border-radius: 42px;
+    padding: 12px;
+    width: 100%;
+    box-shadow: 
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 30px 80px rgba(0,0,0,0.6),
+      0 10px 30px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 28px;
+    background: #000;
+    border-radius: 100px;
+    z-index: 10;
+  }
+
+  .phone-screen {
+    background: var(--whatsapp-bg);
+    border-radius: 32px;
+    overflow: hidden;
+    height: 640px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .phone-status {
+    background: var(--whatsapp-header);
+    padding: 14px 18px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .phone-time {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 12px;
+  }
+
+  .phone-icons {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .signal-bars {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+  }
+
+  .signal-bars span {
+    width: 3px;
+    background: #fff;
+    border-radius: 1px;
+  }
+
+  .signal-bars span:nth-child(1) { height: 4px; }
+  .signal-bars span:nth-child(2) { height: 6px; }
+  .signal-bars span:nth-child(3) { height: 8px; }
+  .signal-bars span:nth-child(4) { height: 10px; }
+
+  .battery {
+    width: 22px;
+    height: 11px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    position: relative;
+    padding: 1px;
+  }
+
+  .battery::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 3px;
+    width: 2px;
+    height: 4px;
+    background: #fff;
+    border-radius: 0 1px 1px 0;
+  }
+
+  .battery::before {
+    content: '';
+    display: block;
+    width: 80%;
+    height: 100%;
+    background: #fff;
+    border-radius: 1px;
+  }
+
+  .wa-header {
+    background: var(--whatsapp-header);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .wa-back {
+    color: #00a884;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .wa-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--whatsapp));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #000;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .wa-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wa-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .wa-status {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .wa-icons {
+    display: flex;
+    gap: 16px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .wa-icons svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px;
+    background-image: 
+      linear-gradient(rgba(11, 20, 26, 0.92), rgba(11, 20, 26, 0.92)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M30 30l10 5v10l-10-5z'/%3E%3Ccircle cx='80' cy='40' r='3'/%3E%3Cpath d='M50 80l-5 8 8 5 5-8z'/%3E%3C/g%3E%3C/svg%3E");
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chat-area::-webkit-scrollbar { width: 4px; }
+  .chat-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+  .chat-area::-webkit-scrollbar-track { background: transparent; }
+
+  .msg {
+    max-width: 78%;
+    padding: 7px 10px 7px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+    animation: msgIn 0.3s ease;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.bot {
+    background: var(--whatsapp-bubble-bot);
+    color: #e9edf0;
+    align-self: flex-start;
+    border-top-left-radius: 0;
+  }
+
+  .msg.user {
+    background: var(--whatsapp-bubble-user);
+    color: #e9edf0;
+    align-self: flex-end;
+    border-top-right-radius: 0;
+  }
+
+  .msg-time {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    text-align: right;
+    margin-top: 2px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .msg-time .checks {
+    color: #53bdeb;
+    font-size: 12px;
+    letter-spacing: -2px;
+  }
+
+  .msg-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 6px -12px -7px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .msg-button {
+    padding: 9px;
+    text-align: center;
+    color: #53bdeb;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .msg-button:not(:last-child) {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .msg-button:hover { background: rgba(83, 189, 235, 0.05); }
+
+  .msg-location {
+    background: linear-gradient(135deg, #1f4d3a, #1a3d2f);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .location-map {
+    height: 110px;
+    background: 
+      linear-gradient(135deg, rgba(0,168,132,0.2), rgba(0,168,132,0.05)),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 20px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 20px),
+      #1a3d2f;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .location-pin {
+    width: 28px;
+    height: 28px;
+    background: var(--red);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .location-pin::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  .location-info {
+    padding: 8px 12px;
+  }
+
+  .location-info-title {
+    font-weight: 500;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  .location-info-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .msg-photo {
+    padding: 0;
+    overflow: hidden;
+    background: var(--whatsapp-bubble-user);
+  }
+
+  .photo-preview {
+    width: 100%;
+    height: 200px;
+    background: 
+      linear-gradient(135deg, #4a3520, #6b4a2a 30%, #8a6b3f 60%, #a08252);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .photo-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 12px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 10px);
+  }
+
+  .photo-overlay {
+    position: relative;
+    z-index: 1;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .photo-caption {
+    padding: 6px 10px 4px;
+    font-size: 13px;
+    color: #e9edf0;
+  }
+
+  .voice-msg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    min-width: 200px;
+  }
+
+  .voice-play {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .voice-wave {
+    flex: 1;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .voice-wave span {
+    flex: 1;
+    background: rgba(255,255,255,0.4);
+    border-radius: 1px;
+  }
+
+  .voice-duration {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .typing {
+    background: var(--whatsapp-bubble-bot);
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-top-left-radius: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .typing span {
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    animation: typingDot 1.4s infinite;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingDot {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  .wa-input-bar {
+    background: var(--whatsapp-header);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wa-input {
+    flex: 1;
+    background: var(--whatsapp-input);
+    border-radius: 100px;
+    padding: 9px 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wa-mic {
+    width: 38px;
+    height: 38px;
+    background: var(--whatsapp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  /* DASHBOARD */
+  .dashboard-wrapper {
+    min-width: 0;
+  }
+
+  .dashboard-label {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dashboard-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .dashboard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+
+  .dash-header {
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dash-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .dash-time {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green);
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green);
+    animation: livePulse 2s infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    padding: 18px 22px;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-label {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .stat-value.warn { color: var(--orange); }
+  .stat-value.danger { color: var(--red); }
+  .stat-value.success { color: var(--green); }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  /* PROJECTS */
+  .dash-body {
+    padding: 22px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .section-action {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+
+  .project-card.alert {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.05), transparent);
+  }
+
+  .project-card.alert::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  .project-card.danger {
+    border-color: var(--red);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), transparent);
+  }
+
+  .project-card.danger::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .project-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .project-team {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-family: Consolas, 'Courier New', monospace;
+    margin-bottom: 12px;
+  }
+
+  .project-progress {
+    height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .project-progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 100px;
+    transition: width 0.6s ease;
+  }
+
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .project-stats {
+    display: flex;
+    gap: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .project-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+  }
+
+  .project-stat strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .project-stat.warn { color: var(--orange); }
+  .project-stat.warn strong { color: var(--orange); }
+  .project-stat.success { color: var(--green); }
+  .project-stat.success strong { color: var(--green); }
+
+  /* WORKERS */
+  .workers-list {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .worker-row {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto auto;
+    gap: 14px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .worker-row:last-child { border-bottom: none; }
+  .worker-row:hover { background: var(--bg-elevated); }
+
+  .worker-row.highlight {
+    background: linear-gradient(90deg, rgba(212, 255, 0, 0.08), transparent);
+    animation: highlightFade 2s ease;
+  }
+
+  @keyframes highlightFade {
+    from { background: rgba(212, 255, 0, 0.2); }
+    to { background: linear-gradient(90deg, rgba(212, 255, 0, 0.08), transparent); }
+  }
+
+  .worker-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #444, #222);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .worker-info-cell {
+    min-width: 0;
+  }
+
+  .worker-name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .worker-project {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .worker-time {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .worker-distance {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .status-pill {
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+
+  .status-pill.in {
+    background: rgba(74, 222, 128, 0.12);
+    color: var(--green);
+  }
+
+  .status-pill.out {
+    background: rgba(102, 102, 102, 0.15);
+    color: var(--text-tertiary);
+  }
+
+  .status-pill.alert {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--red);
+  }
+
+  /* ALERT PANEL */
+  .alert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: start;
+    animation: alertIn 0.4s ease;
+  }
+
+  .alert-card.danger {
+    border-color: var(--red);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), transparent);
+  }
+
+  .alert-card.warning {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), transparent);
+  }
+
+  .alert-card.info {
+    border-color: var(--blue);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.06), transparent);
+  }
+
+  @keyframes alertIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .alert-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .alert-card.danger .alert-icon { background: rgba(239, 68, 68, 0.15); }
+  .alert-card.warning .alert-icon { background: rgba(249, 115, 22, 0.15); }
+  .alert-card.info .alert-icon { background: rgba(59, 130, 246, 0.15); }
+
+  .alert-content {
+    flex: 1;
+  }
+
+  .alert-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .alert-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .alert-time {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* PHOTO FEED */
+  .photo-feed {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .feed-photo {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .feed-photo:hover { transform: scale(1.02); }
+
+  .feed-photo.p1 { background: linear-gradient(135deg, #6b4a2a, #a08252); }
+  .feed-photo.p2 { background: linear-gradient(135deg, #2a4a6b, #4a7099); }
+  .feed-photo.p3 { background: linear-gradient(135deg, #4a2a4a, #6b3f6b); }
+  .feed-photo.p4 { background: linear-gradient(135deg, #2a4a3a, #4a6b52); }
+  .feed-photo.p5 { background: linear-gradient(135deg, #5a3a20, #806040); }
+  .feed-photo.p6 { background: linear-gradient(135deg, #3a3a5a, #5a5a80); }
+
+  .feed-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 8px);
+  }
+
+  .feed-photo-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    padding: 16px 8px 6px;
+    color: #fff;
+    font-size: 10px;
+  }
+
+  .feed-photo-title {
+    font-weight: 600;
+    margin-bottom: 1px;
+  }
+
+  .feed-photo-meta {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9px;
+    opacity: 0.8;
+  }
+
+  .feed-photo.new {
+    animation: newPhoto 0.6s ease;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  @keyframes newPhoto {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* TOOLS TABLE */
+  .tools-table {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .tools-row {
+    padding: 11px 16px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 80px;
+    gap: 14px;
+    align-items: center;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .tools-row.header {
+    background: var(--bg-elevated);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-tertiary);
+    font-weight: 600;
+  }
+
+  .tools-row:last-child { border-bottom: none; }
+
+  .tools-row.highlight {
+    background: rgba(212, 255, 0, 0.08);
+  }
+
+  .tool-name {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tool-id {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    background: var(--bg-elevated);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .tool-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .tool-status-dot.ok { background: var(--green); }
+  .tool-status-dot.warn { background: var(--orange); }
+  .tool-status-dot.danger { background: var(--red); }
+
+  /* AI QUERY */
+  .ai-section {
+    margin-top: 22px;
+    background: linear-gradient(135deg, rgba(212, 255, 0, 0.04), rgba(0,168,132,0.02));
+    border: 1px solid rgba(212, 255, 0, 0.2);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .ai-input-wrap {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .ai-input {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .ai-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .ai-input::placeholder { color: var(--text-tertiary); }
+
+  .ai-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .ai-response {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    display: none;
+  }
+
+  .ai-response.show {
+    display: block;
+    animation: msgIn 0.4s ease;
+  }
+
+  .ai-response-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .ai-response-header::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .ai-response-content {
+    color: var(--text-primary);
+  }
+
+  .ai-response-content strong { color: var(--accent); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 32px 60px;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    font-family: Consolas, 'Courier New', monospace;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* CAPTION CARDS */
+  .scene-caption {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    display: none;
+  }
+
+  .scene-caption.show {
+    display: block;
+    animation: msgIn 0.4s ease;
+  }
+
+  .scene-caption strong {
+    color: var(--accent);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .stage {
+      grid-template-columns: 1fr;
+    }
+    .phone-wrapper {
+      position: static;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 38px; }
+    .stage { padding: 0 16px 40px; }
+    .scenarios { padding: 0 16px; }
+    .topbar { padding: 14px 16px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .photo-feed { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-logo">M</div>
+    <div class="brand-text">
+      <div class="brand-name">Mokham Design and Build</div>
+      <div class="brand-tagline">Mokham Design and Build</div>
+    </div>
+  </div>
+  <div class="demo-badge">
+    <div class="pulse-dot"></div>
+    Agentix Global Solutions
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">Mokham Design and Build · SiteSync</div>
+  <h1>Run every project<br>from <em>one place.</em></h1>
+  <p class="hero-subtitle">
+    A WhatsApp-first operations layer built for <strong style="color:var(--text-primary);">Mokham Design and Build</strong>. Workers check in, track tools, and post progress — all without installing a single app. The owner sees everything live.
+  </p>
+</div>
+
+<div class="scenarios">
+  <div class="scenarios-label">Select a scenario</div>
+  <div class="scenario-buttons">
+    <button class="scenario-btn active" data-scenario="1">
+      <span class="scenario-btn-num">01</span> Morning Check-in
+    </button>
+    <button class="scenario-btn" data-scenario="2">
+      <span class="scenario-btn-num">02</span> Tool Checkout
+    </button>
+    <button class="scenario-btn" data-scenario="3">
+      <span class="scenario-btn-num">03</span> Photo Update
+    </button>
+    <button class="scenario-btn" data-scenario="4">
+      <span class="scenario-btn-num">04</span> Tool Loss Alert
+    </button>
+    <button class="scenario-btn" data-scenario="5">
+      <span class="scenario-btn-num">05</span> Voice Update
+    </button>
+    <button class="scenario-btn" data-scenario="6">
+      <span class="scenario-btn-num">06</span> AI Owner Query
+    </button>
+  </div>
+</div>
+
+<div class="stage">
+  <!-- PHONE -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Worker View</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-status">
+          <div class="phone-time">9:32</div>
+          <div class="phone-icons">
+            <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
+            <span style="font-size:11px;">5G</span>
+            <div class="battery"></div>
+          </div>
+        </div>
+        <div class="wa-header">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">M</div>
+          <div class="wa-info">
+            <div class="wa-name">Mokham Site Bot</div>
+            <div class="wa-status">online · always</div>
+          </div>
+          <div class="wa-icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+          </div>
+        </div>
+        <div class="chat-area" id="chatArea"></div>
+        <div class="wa-input-bar">
+          <div class="wa-input">
+            <span style="opacity:0.5;">😊</span>
+            <span style="flex:1;">Message</span>
+            <span>📎</span>
+          </div>
+          <div class="wa-mic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3m5.91-3a1 1 0 0 0-1 .75 5 5 0 0 1-9.82 0A1 1 0 0 0 5.05 12a7 7 0 0 0 6 5.92V20H8.62a1 1 0 0 0 0 2h6.76a1 1 0 0 0 0-2H13v-2.08A7 7 0 0 0 18.95 12a1 1 0 0 0-1.04-1"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard-wrapper">
+    <div class="dashboard-label">Owner Dashboard</div>
+
+    <div class="scene-caption" id="sceneCaption">
+      <strong id="sceneStrong">Scenario 01 · Morning Check-in</strong>
+      <span id="sceneText">A worker arrives at the project site and checks in via WhatsApp. The system validates GPS location and instantly updates the owner's dashboard.</span>
+    </div>
+
+    <div class="dashboard">
+      <div class="dash-header">
+        <div class="dash-title">All Projects · Today</div>
+        <div class="dash-time">
+          <div class="live-indicator">
+            <div class="live-dot"></div>
+            LIVE
+          </div>
+          <span id="liveTime">09:32 · Mon, 30 Apr</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Projects Active</div>
+          <div class="stat-value">10</div>
+          <div class="stat-sub">2 finishing this week</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Workers Checked In</div>
+          <div class="stat-value success" id="statCheckedIn">23<span style="font-size:18px;color:var(--text-tertiary);"> / 28</span></div>
+          <div class="stat-sub">5 not yet arrived</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Tool Issues</div>
+          <div class="stat-value warn" id="statToolIssues">2</div>
+          <div class="stat-sub">1 missing · 1 overdue</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Today's Updates</div>
+          <div class="stat-value" id="statUpdates">14</div>
+          <div class="stat-sub">photos · voice · notes</div>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="section-header">
+          <div class="section-title">Active Projects</div>
+          <div class="section-action">View all →</div>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <div class="project-card" data-project="sharma">
+            <div class="project-name">Sharma Residence</div>
+            <div class="project-team">Team Alpha · MG Road, Bangalore</div>
+            <div class="project-progress"><div class="project-progress-bar" style="width:42%"></div></div>
+            <div class="project-meta"><span>Day 12 / 30</span><span>42%</span></div>
+            <div class="project-stats">
+              <div class="project-stat success"><strong id="sharmaWorkers">3/3</strong> in</div>
+              <div class="project-stat"><strong id="sharmaPhotos">2</strong> photos</div>
+              <div class="project-stat success"><strong>5</strong> tools OK</div>
+            </div>
+          </div>
+          <div class="project-card alert" data-project="kapoor">
+            <div class="project-name">Kapoor Office</div>
+            <div class="project-team">Team Bravo · Sector 18, Noida</div>
+            <div class="project-progress"><div class="project-progress-bar" style="width:32%"></div></div>
+            <div class="project-meta"><span>Day 8 / 25</span><span>32%</span></div>
+            <div class="project-stats">
+              <div class="project-stat warn"><strong>1/2</strong> in</div>
+              <div class="project-stat"><strong>0</strong> photos</div>
+              <div class="project-stat success"><strong>3</strong> tools OK</div>
+            </div>
+          </div>
+          <div class="project-card danger" data-project="whitefield" id="whitefieldCard">
+            <div class="project-name">Whitefield Villa</div>
+            <div class="project-team">Team Charlie · Whitefield, Bangalore</div>
+            <div class="project-progress"><div class="project-progress-bar" style="width:55%"></div></div>
+            <div class="project-meta"><span>Day 22 / 40</span><span>55%</span></div>
+            <div class="project-stats">
+              <div class="project-stat success"><strong>4/4</strong> in</div>
+              <div class="project-stat"><strong>4</strong> photos</div>
+              <div class="project-stat warn" id="whitefieldTools"><strong>1</strong> missing</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Workers · Live Status</div>
+          <div class="section-action">View all 28 →</div>
+        </div>
+        <div class="workers-list" id="workersList">
+          <div class="worker-row" data-worker="ramesh" id="rameshRow">
+            <div class="worker-avatar">RK</div>
+            <div class="worker-info-cell">
+              <div class="worker-name">Ramesh Kumar</div>
+              <div class="worker-project">Sharma Residence · Team Alpha</div>
+            </div>
+            <div class="worker-time" id="rameshTime">—</div>
+            <div class="worker-distance" id="rameshDistance">—</div>
+            <div class="status-pill out" id="rameshStatus">Not arrived</div>
+          </div>
+          <div class="worker-row">
+            <div class="worker-avatar">SP</div>
+            <div class="worker-info-cell">
+              <div class="worker-name">Suresh Patil</div>
+              <div class="worker-project">Sharma Residence · Team Alpha</div>
+            </div>
+            <div class="worker-time">9:15 AM</div>
+            <div class="worker-distance">14m from site</div>
+            <div class="status-pill in">Checked In</div>
+          </div>
+          <div class="worker-row">
+            <div class="worker-avatar">VK</div>
+            <div class="worker-info-cell">
+              <div class="worker-name">Vikram Singh</div>
+              <div class="worker-project">Sharma Residence · Team Alpha</div>
+            </div>
+            <div class="worker-time">9:08 AM</div>
+            <div class="worker-distance">6m from site</div>
+            <div class="status-pill in">Checked In</div>
+          </div>
+          <div class="worker-row">
+            <div class="worker-avatar">MJ</div>
+            <div class="worker-info-cell">
+              <div class="worker-name">Mahesh Joshi</div>
+              <div class="worker-project">Kapoor Office · Team Bravo</div>
+            </div>
+            <div class="worker-time">9:22 AM</div>
+            <div class="worker-distance">8m from site</div>
+            <div class="status-pill in">Checked In</div>
+          </div>
+          <div class="worker-row">
+            <div class="worker-avatar">KP</div>
+            <div class="worker-info-cell">
+              <div class="worker-name">Karthik P.</div>
+              <div class="worker-project">Kapoor Office · Team Bravo</div>
+            </div>
+            <div class="worker-time">—</div>
+            <div class="worker-distance">—</div>
+            <div class="status-pill alert">No check-in</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Today's Photo Feed</div>
+          <div class="section-action">View gallery →</div>
+        </div>
+        <div class="photo-feed" id="photoFeed">
+          <div class="feed-photo p1">
+            <div class="feed-photo-info">
+              <div class="feed-photo-title">Living room — false ceiling</div>
+              <div class="feed-photo-meta">Sharma · 11:32 AM</div>
+            </div>
+          </div>
+          <div class="feed-photo p2">
+            <div class="feed-photo-info">
+              <div class="feed-photo-title">Master bedroom paint</div>
+              <div class="feed-photo-meta">Whitefield · 10:48 AM</div>
+            </div>
+          </div>
+          <div class="feed-photo p3">
+            <div class="feed-photo-info">
+              <div class="feed-photo-title">Kitchen tile work</div>
+              <div class="feed-photo-meta">Sharma · 10:15 AM</div>
+            </div>
+          </div>
+          <div class="feed-photo p4">
+            <div class="feed-photo-info">
+              <div class="feed-photo-title">Bathroom plumbing</div>
+              <div class="feed-photo-meta">Whitefield · 9:50 AM</div>
+            </div>
+          </div>
+          <div class="feed-photo p5">
+            <div class="feed-photo-info">
+              <div class="feed-photo-title">Wood flooring</div>
+              <div class="feed-photo-meta">Whitefield · 9:30 AM</div>
+            </div>
+          </div>
+          <div class="feed-photo p6">
+            <div class="feed-photo-info">
+              <div class="feed-photo-title">Wall painting prep</div>
+              <div class="feed-photo-meta">Whitefield · 9:12 AM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Active Alerts</div>
+          <div class="section-action">View history →</div>
+        </div>
+        <div id="alertsContainer">
+          <div class="alert-card warning">
+            <div class="alert-icon">⚠</div>
+            <div class="alert-content">
+              <div class="alert-title">Karthik P. hasn't checked in</div>
+              <div class="alert-desc">Expected at Kapoor Office by 9:00 AM. Currently 32 mins late and no message received.</div>
+              <div class="alert-time">12 min ago</div>
+            </div>
+          </div>
+          <div class="alert-card danger" id="toolAlert" style="display:none;">
+            <div class="alert-icon">🔧</div>
+            <div class="alert-content">
+              <div class="alert-title">Drill #DT-002 not returned</div>
+              <div class="alert-desc">Last with Suresh at Whitefield Villa. He checked out 35 mins ago without returning the tool.</div>
+              <div class="alert-time">just now</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:22px;">
+          <div class="section-title">Team Alpha · Tool Kit</div>
+          <div class="section-action">Audit history →</div>
+        </div>
+        <div class="tools-table">
+          <div class="tools-row header">
+            <div>Tool</div>
+            <div>Status</div>
+            <div>Last action</div>
+            <div>Value</div>
+          </div>
+          <div class="tools-row" id="drillRow">
+            <div class="tool-name"><span class="tool-status-dot ok" id="drillDot"></span> Drill <span class="tool-id">DT-002</span></div>
+            <div id="drillStatus">At site · idle</div>
+            <div id="drillAction">Returned 6:15 PM yesterday</div>
+            <div>₹4,500</div>
+          </div>
+          <div class="tools-row">
+            <div class="tool-name"><span class="tool-status-dot ok"></span> Hammer <span class="tool-id">HM-005</span></div>
+            <div>At site · idle</div>
+            <div>Verified 9:00 AM</div>
+            <div>₹600</div>
+          </div>
+          <div class="tools-row">
+            <div class="tool-name"><span class="tool-status-dot ok"></span> Tile cutter <span class="tool-id">TC-003</span></div>
+            <div>In use · Vikram</div>
+            <div>Taken 9:48 AM</div>
+            <div>₹3,200</div>
+          </div>
+          <div class="tools-row">
+            <div class="tool-name"><span class="tool-status-dot ok"></span> Spirit level <span class="tool-id">SL-007</span></div>
+            <div>At site · idle</div>
+            <div>Verified 9:00 AM</div>
+            <div>₹450</div>
+          </div>
+          <div class="tools-row">
+            <div class="tool-name"><span class="tool-status-dot ok"></span> Measuring tape <span class="tool-id">MT-004</span></div>
+            <div>In use · Suresh</div>
+            <div>Taken 9:20 AM</div>
+            <div>₹220</div>
+          </div>
+        </div>
+
+        <div class="ai-section">
+          <div class="ai-input-wrap">
+            <input type="text" class="ai-input" id="aiInput" placeholder="Ask about your projects... e.g. 'How are all my projects today?'">
+            <button class="ai-btn" id="aiBtn">Ask AI</button>
+          </div>
+          <div class="ai-response" id="aiResponse">
+            <div class="ai-response-header">Mokham SiteSync</div>
+            <div class="ai-response-content" id="aiContent"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <br>
+  <span style="opacity:0.5;">Mokham Design and Build · Bengaluru</span>
+</div>
+
+<script>
+  // ========== STATE ==========
+  const chatArea = document.getElementById('chatArea');
+  const sceneCaption = document.getElementById('sceneCaption');
+  const sceneStrong = document.getElementById('sceneStrong');
+  const sceneText = document.getElementById('sceneText');
+  let currentScenario = 1;
+  let scenarioTimers = [];
+
+  // ========== HELPERS ==========
+  function clearChat() {
+    chatArea.innerHTML = '';
+    scenarioTimers.forEach(t => clearTimeout(t));
+    scenarioTimers = [];
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => {
+      const t = setTimeout(resolve, ms);
+      scenarioTimers.push(t);
+    });
+  }
+
+  function addMsg(type, content, time = '9:32 AM', extra = '') {
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    div.innerHTML = `${content}<div class="msg-time">${time}${type === 'user' ? '<span class="checks">✓✓</span>' : ''}</div>${extra}`;
+    chatArea.appendChild(div);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    return div;
+  }
+
+  function addRaw(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    while (div.firstChild) chatArea.appendChild(div.firstChild);
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+
+  function showTyping() {
+    const t = document.createElement('div');
+    t.className = 'typing';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    chatArea.appendChild(t);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    return t;
+  }
+
+  function setCaption(strong, text) {
+    sceneStrong.textContent = strong;
+    sceneText.textContent = text;
+    sceneCaption.classList.add('show');
+  }
+
+  function highlightWorker(id) {
+    const row = document.getElementById(id);
+    if (row) {
+      row.classList.add('highlight');
+      setTimeout(() => row.classList.remove('highlight'), 3000);
+    }
+  }
+
+  // ========== SCENARIOS ==========
+  async function runScenario1() {
+    setCaption('Scenario 01 · Morning Check-in',
+      'Ramesh arrives at Sharma Residence. He opens WhatsApp, taps Check In, shares his location. The system validates GPS, marks attendance, and the owner\'s dashboard updates instantly — no app to install.');
+
+    await delay(400);
+    addMsg('bot', `🌅 <strong>Good morning, Ramesh!</strong><br><br>📍 Today's site: <strong>Sharma Residence</strong><br>👥 Team Alpha (You · Suresh · Vikram)<br>👨‍💼 Supervisor: Anil<br>📅 Day 12 of 30`, '9:30', `
+      <div class="msg bot" style="margin-top:0;padding:0;background:transparent;">
+        <div class="msg-buttons" style="margin:0;border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">✅ I'm at the site</div>
+          <div class="msg-button">🚗 On my way</div>
+          <div class="msg-button">🚫 Can't make it today</div>
+        </div>
+      </div>
+    `);
+
+    await delay(2000);
+    addMsg('user', `✅ I'm at the site`, '9:31');
+
+    await delay(1000);
+    const t1 = showTyping();
+    await delay(1200);
+    t1.remove();
+    addMsg('bot', `Great! Please share your live location to confirm:<br><br>📎 Tap attachment → Location → <em>Send Current Location</em>`, '9:31');
+
+    await delay(2000);
+    const locMsg = `
+      <div class="msg user msg-location">
+        <div class="location-map">
+          <div class="location-pin"></div>
+        </div>
+        <div class="location-info">
+          <div class="location-info-title">Live location · 15 min</div>
+          <div class="location-info-sub">MG Road, Bangalore</div>
+        </div>
+        <div class="msg-time" style="padding:4px 10px 6px;">9:32 <span class="checks">✓✓</span></div>
+      </div>`;
+    addRaw(locMsg);
+
+    await delay(1500);
+    const t2 = showTyping();
+    await delay(1500);
+    t2.remove();
+    addMsg('bot', `✅ <strong>Checked in to Sharma Residence</strong><br>📍 8m from site center · within geofence<br>⏱️ 9:32 AM<br><br>Have a productive day! I'll check in with you again at lunch.`, '9:32');
+
+    // Update dashboard
+    document.getElementById('rameshTime').textContent = '9:32 AM';
+    document.getElementById('rameshDistance').textContent = '8m from site';
+    const status = document.getElementById('rameshStatus');
+    status.className = 'status-pill in';
+    status.textContent = 'Checked In';
+    document.getElementById('statCheckedIn').innerHTML = '24<span style="font-size:18px;color:var(--text-tertiary);"> / 28</span>';
+    document.getElementById('sharmaWorkers').textContent = '3/3';
+    highlightWorker('rameshRow');
+  }
+
+  async function runScenario2() {
+    setCaption('Scenario 02 · Tool Checkout',
+      'Suresh needs the drill. He taps a button, picks from the team\'s tool list, and the system logs the checkout with a baseline photo for damage proof. Owner sees real-time tool movement.');
+
+    await delay(400);
+    addMsg('user', `🔧 Take Tool`, '11:02');
+
+    await delay(800);
+    const t1 = showTyping();
+    await delay(1000);
+    t1.remove();
+    addMsg('bot', `🔧 <strong>Tools at Sharma Residence today:</strong><br><br>Tap to select:`, '11:02', `
+      <div class="msg bot" style="padding:0;background:transparent;">
+        <div class="msg-buttons" style="border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">Drill <span style="opacity:0.5;font-size:11px;">DT-002 · Available</span></div>
+          <div class="msg-button">Hammer <span style="opacity:0.5;font-size:11px;">HM-005 · Available</span></div>
+          <div class="msg-button">Spirit Level <span style="opacity:0.5;font-size:11px;">SL-007 · Available</span></div>
+        </div>
+      </div>
+    `);
+
+    await delay(2000);
+    addMsg('user', `Drill (DT-002)`, '11:03');
+
+    await delay(1000);
+    const t2 = showTyping();
+    await delay(1200);
+    t2.remove();
+    addMsg('bot', `✅ <strong>Drill DT-002</strong> assigned to Suresh.<br>💰 Value: ₹4,500<br><br>📸 Quick photo of the tool (creates baseline for any damage claim later):`, '11:03', `
+      <div class="msg bot" style="padding:0;background:transparent;">
+        <div class="msg-buttons" style="border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">📷 Take Photo</div>
+          <div class="msg-button">⏭️ Skip (less safe)</div>
+        </div>
+      </div>
+    `);
+
+    await delay(2000);
+    addRaw(`
+      <div class="msg user msg-photo">
+        <div class="photo-preview">
+          <div class="photo-overlay">📍 Sharma Residence · 11:04 · Drill DT-002</div>
+        </div>
+        <div class="msg-time" style="padding:4px 10px 6px;">11:04 <span class="checks">✓✓</span></div>
+      </div>
+    `);
+
+    await delay(1500);
+    addMsg('bot', `✅ <strong>Logged.</strong><br>🔧 Drill DT-002 → Suresh · 11:04 AM<br>📸 Baseline photo saved<br><br>I'll remind you to return it before checkout.`, '11:04');
+
+    // Update dashboard
+    document.getElementById('drillStatus').textContent = 'In use · Suresh';
+    document.getElementById('drillAction').textContent = 'Taken 11:04 AM';
+    document.getElementById('drillRow').classList.add('highlight');
+    setTimeout(() => document.getElementById('drillRow').classList.remove('highlight'), 3000);
+  }
+
+  async function runScenario3() {
+    setCaption('Scenario 03 · Photo Update',
+      'Ramesh finishes the kitchen tile work. He sends a photo with a caption — auto-tagged with project, location, timestamp, and worker. Appears in the owner\'s feed in real time.');
+
+    await delay(400);
+    addRaw(`
+      <div class="msg user msg-photo">
+        <div class="photo-preview" style="background:linear-gradient(135deg,#3a4a6a,#5a7099);">
+          <div class="photo-overlay">📍 Sharma Residence · Kitchen</div>
+        </div>
+        <div class="photo-caption">Kitchen tiles done — full wall finished</div>
+        <div class="msg-time" style="padding:4px 10px 6px;">11:32 <span class="checks">✓✓</span></div>
+      </div>
+    `);
+
+    await delay(1500);
+    const t1 = showTyping();
+    await delay(1200);
+    t1.remove();
+    addMsg('bot', `📸 <strong>Photo received!</strong><br>📍 Auto-tagged: Sharma Residence · Kitchen<br>👤 By Ramesh · 11:32 AM<br><br>Which area?`, '11:32', `
+      <div class="msg bot" style="padding:0;background:transparent;">
+        <div class="msg-buttons" style="border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">🍳 Kitchen ✓</div>
+          <div class="msg-button">🚪 Living Room</div>
+          <div class="msg-button">🛏️ Bedroom</div>
+        </div>
+      </div>
+    `);
+
+    await delay(2000);
+    addMsg('user', `🍳 Kitchen`, '11:32');
+
+    await delay(800);
+    addMsg('bot', `✅ <strong>Saved to project timeline.</strong><br>Owner has been notified. Great progress!`, '11:32');
+
+    // Update dashboard - add new photo to feed
+    const feed = document.getElementById('photoFeed');
+    const newPhoto = document.createElement('div');
+    newPhoto.className = 'feed-photo p2 new';
+    newPhoto.innerHTML = `
+      <div class="feed-photo-info">
+        <div class="feed-photo-title">Kitchen tiles — full wall</div>
+        <div class="feed-photo-meta">Sharma · 11:32 AM · NEW</div>
+      </div>
+    `;
+    feed.insertBefore(newPhoto, feed.firstChild);
+    if (feed.children.length > 6) feed.removeChild(feed.lastChild);
+    document.getElementById('sharmaPhotos').textContent = '3';
+    document.getElementById('statUpdates').textContent = '15';
+  }
+
+  async function runScenario4() {
+    setCaption('Scenario 04 · Tool Loss Alert',
+      'Suresh checks out at Whitefield Villa without returning Drill #DT-002. The system catches it instantly — alerts the worker, the supervisor, and finally the owner. No more "I noticed last week..."');
+
+    await delay(400);
+    addMsg('user', `🚪 Check Out`, '5:45 PM');
+
+    await delay(800);
+    const t1 = showTyping();
+    await delay(1200);
+    t1.remove();
+    addMsg('bot', `🚪 <strong>Wait, Suresh!</strong><br><br>You still have these tools out:<br><br>🔧 <strong>Drill DT-002</strong> — taken 11:04 AM<br>📐 <strong>Measuring tape MT-004</strong> — taken 9:20 AM`, '5:45 PM', `
+      <div class="msg bot" style="padding:0;background:transparent;">
+        <div class="msg-buttons" style="border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">✅ Returning both now</div>
+          <div class="msg-button">🏠 Need to take home (approval)</div>
+          <div class="msg-button">🆘 Lost a tool</div>
+        </div>
+      </div>
+    `);
+
+    await delay(2200);
+    addMsg('user', `✅ Returning both now`, '5:46 PM');
+
+    await delay(1000);
+    addMsg('bot', `Great. Please return them to the team toolbox and confirm.`, '5:46 PM');
+
+    await delay(2500);
+    addMsg('user', `Returned ✅`, '6:20 PM');
+
+    await delay(1000);
+    const t2 = showTyping();
+    await delay(1500);
+    t2.remove();
+    addMsg('bot', `⚠️ <strong>Hmm — supervisor Anil reports only Measuring tape MT-004 was returned.</strong><br><br><strong>Drill DT-002 is missing.</strong><br><br>Where did you last see it?`, '6:21 PM', `
+      <div class="msg bot" style="padding:0;background:transparent;">
+        <div class="msg-buttons" style="border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">🔍 Let me check again</div>
+          <div class="msg-button">📍 Last seen at site</div>
+          <div class="msg-button">😞 I don't know</div>
+        </div>
+      </div>
+    `);
+
+    // Trigger dashboard alert
+    await delay(1500);
+    document.getElementById('toolAlert').style.display = 'flex';
+    document.getElementById('drillDot').className = 'tool-status-dot danger';
+    document.getElementById('drillStatus').textContent = 'MISSING · investigating';
+    document.getElementById('drillAction').textContent = 'Last seen 11:04 AM with Suresh';
+    document.getElementById('drillRow').classList.add('highlight');
+    document.getElementById('statToolIssues').textContent = '3';
+  }
+
+  async function runScenario5() {
+    setCaption('Scenario 05 · Voice Update (Hindi)',
+      'Many workers prefer voice notes — especially in their language. Anil sends a Hindi voice update. The system transcribes, understands intent, and logs project progress automatically.');
+
+    await delay(400);
+    addRaw(`
+      <div class="msg user" style="padding:4px 8px;">
+        <div class="voice-msg">
+          <div class="voice-play">▶</div>
+          <div class="voice-wave">
+            <span style="height:6px"></span><span style="height:14px"></span><span style="height:10px"></span>
+            <span style="height:18px"></span><span style="height:8px"></span><span style="height:16px"></span>
+            <span style="height:12px"></span><span style="height:20px"></span><span style="height:10px"></span>
+            <span style="height:14px"></span><span style="height:6px"></span><span style="height:18px"></span>
+            <span style="height:10px"></span><span style="height:14px"></span><span style="height:8px"></span>
+            <span style="height:16px"></span><span style="height:10px"></span>
+          </div>
+          <div class="voice-duration">0:14</div>
+        </div>
+        <div class="msg-time">2:18 PM <span class="checks">✓✓</span></div>
+      </div>
+    `);
+
+    await delay(1500);
+    const t1 = showTyping();
+    await delay(2000);
+    t1.remove();
+    addMsg('bot', `🎤 <strong>Voice note received</strong> (Hindi · 14 sec)<br><br>I heard:<br><em>"Master bedroom mein tiles ka kaam 70% complete ho gaya hai. Kal subah tak finish kar denge."</em><br><br>📝 Translation:<br><em>"Master bedroom tile work is 70% complete. Will finish by tomorrow morning."</em><br><br>Save this update?`, '2:18 PM', `
+      <div class="msg bot" style="padding:0;background:transparent;">
+        <div class="msg-buttons" style="border-radius:6px;background:var(--whatsapp-bubble-bot);">
+          <div class="msg-button">✅ Yes, save it</div>
+          <div class="msg-button">✏️ Edit the text</div>
+          <div class="msg-button">🔄 Re-record</div>
+        </div>
+      </div>
+    `);
+
+    await delay(2200);
+    addMsg('user', `✅ Yes, save it`, '2:18 PM');
+
+    await delay(1000);
+    addMsg('bot', `✅ <strong>Logged in project timeline.</strong><br>📊 Whitefield Villa · Master Bedroom · 70% complete<br>📅 Expected finish: tomorrow AM<br><br>Owner notified. 👍`, '2:18 PM');
+
+    // Update dashboard
+    document.getElementById('statUpdates').textContent = '16';
+  }
+
+  async function runScenario6() {
+    setCaption('Scenario 06 · AI Owner Query',
+      'The owner asks the dashboard a natural-language question. The AI synthesizes data across all 10 projects and gives a real, useful answer. Like having a project manager who never sleeps.');
+
+    const aiInput = document.getElementById('aiInput');
+    const aiResponse = document.getElementById('aiResponse');
+    const aiContent = document.getElementById('aiContent');
+
+    aiInput.value = '';
+    aiResponse.classList.remove('show');
+
+    // Animate the question being typed
+    const question = "Which projects need my attention today?";
+    let i = 0;
+    function typeChar() {
+      if (i < question.length) {
+        aiInput.value += question[i];
+        i++;
+        const t = setTimeout(typeChar, 40);
+        scenarioTimers.push(t);
+      } else {
+        const t = setTimeout(() => {
+          aiResponse.classList.add('show');
+          aiContent.innerHTML = `
+            Three projects need attention today:<br><br>
+            <strong>1. Kapoor Office</strong> — Karthik P. hasn't checked in (32 min late). Mahesh is on-site alone. <em>Suggest: call Karthik, or reassign tasks to Mahesh.</em><br><br>
+            <strong>2. Whitefield Villa</strong> — Drill DT-002 went missing during Suresh's checkout. ₹4,500 value. <em>Suggest: investigate before tomorrow's start, supervisor Mahesh can audit.</em><br><br>
+            <strong>3. Indiranagar Office</strong> — No photo updates in 2 days, but workers checked in normally. Could be slow phase, could be hidden delay. <em>Suggest: site visit or call supervisor Praveen.</em><br><br>
+            7 other projects are running normally. Want me to draft messages to the supervisors?
+          `;
+        }, 400);
+        scenarioTimers.push(t);
+      }
+    }
+    typeChar();
+
+    // Also show in chat
+    await delay(500);
+    addMsg('bot', `📊 <strong>Daily Briefing</strong><br><br>3 projects flagged for your attention:<br><br>⚠️ Kapoor Office — Karthik late<br>🔧 Whitefield — drill missing<br>👀 Indiranagar — no updates 2d<br><br>Open dashboard for full breakdown.`, '9:32');
+  }
+
+  // ========== SCENARIO SWITCHER ==========
+  const scenarios = {
+    1: runScenario1,
+    2: runScenario2,
+    3: runScenario3,
+    4: runScenario4,
+    5: runScenario5,
+    6: runScenario6
+  };
+
+  function playScenario(num) {
+    clearChat();
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.scenario === String(num));
+    });
+    currentScenario = num;
+    scenarios[num]();
+  }
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playScenario(parseInt(btn.dataset.scenario));
+    });
+  });
+
+  document.getElementById('aiBtn').addEventListener('click', () => {
+    playScenario(6);
+  });
+
+  document.getElementById('aiInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') playScenario(6);
+  });
+
+  // Initial load
+  playScenario(1);
+
+  // Live time
+  setInterval(() => {
+    const now = new Date();
+    const h = now.getHours().toString().padStart(2, '0');
+    const m = now.getMinutes().toString().padStart(2, '0');
+    document.getElementById('liveTime').textContent = `${h}:${m} · Mon, 30 Apr`;
+  }, 30000);
+</script>
+
+</body>
+</html>
